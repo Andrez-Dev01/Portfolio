@@ -4,7 +4,7 @@
 !.env.example
 
 # Contact messages / local data from Go backend
-data/
+/backend/data/
 *.jsonl
 
 # Go build artifacts
@@ -21,3 +21,10 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+# Private: keep on this computer only
+/CLAUDE.md
+/.plans/
+.claude/
+# Resume (contains a phone number)
+*[Rr]esume*.pdf
