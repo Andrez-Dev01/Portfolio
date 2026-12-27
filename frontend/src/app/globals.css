@@ -1,0 +1,496 @@
+@import "tailwindcss";
+
+/* Design tokens. Each one becomes a Tailwind class: --color-surface gives bg-surface. */
+@theme {
+  --color-bg: #0c0c0a;
+  --color-surface: #161613;
+  --color-raised: #23231f;
+  --color-border: #33332d;
+  --color-text: #f6f3ea;
+  --color-muted: #b0ada0;
+  --color-accent: #3ddc97;
+  --color-accent-hover: #74ebb7;
+  --color-line: #77756a; /* outlines that must stand out, such as buttons */
+  --color-track: #4d4c44;
+  --color-glow: #a79c80;
+  --color-glow-deep: #5d5a45;
+
+  --font-sans: var(--font-sofia), system-ui, sans-serif;
+  --font-display: var(--font-sofia-condensed), "Arial Narrow", sans-serif;
+
+  /* Nested corners line up: panel radius = control radius + panel padding */
+  --radius-control: 12px;
+  --radius-panel: 28px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    /* Clears the mobile bar. The limit keeps section tops above the line
+       SectionNav watches (25% down) on short, sideways phone screens. */
+    scroll-padding-top: min(6rem, 24dvh);
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-top: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  /* Grows slightly under the mouse, to show what a click will choose. */
+  .lift {
+    transition:
+      scale 200ms var(--ease-out),
+      color 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .lift:hover,
+    .button:hover {
+      scale: 1.03;
+    }
+
+    .project-card:hover {
+      scale: 1.012;
+    }
+  }
+
+  /* Buttons */
+  .button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-inline: 1.5rem 1.375rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    transition:
+      scale 150ms var(--ease-out),
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .button-primary {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  .button-secondary {
+    border-color: var(--color-line);
+    background: rgb(from var(--color-bg) r g b / 55%);
+  }
+
+  @media (hover: hover) {
+    .button-primary:hover {
+      background: var(--color-accent-hover);
+    }
+
+    .button-secondary:hover {
+      border-color: var(--color-text);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .button:active {
+      scale: 0.96;
+    }
+  }
+
+  /* Hero. Sizes use cqi (1% of the panel's width), so the name and portrait
+     keep the same relationship at every screen size.
+     Layers: glow, first name, portrait, last name, then the introduction. */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: 6cqi 6cqi 9cqi;
+  }
+
+  .hero-glow {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(
+      circle at 62% 42cqi,
+      rgb(from var(--color-glow) r g b / 42%),
+      rgb(from var(--color-glow-deep) r g b / 18%) 34cqi,
+      transparent 68cqi
+    );
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.74;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-first,
+  .hero-last {
+    display: block;
+    width: max-content;
+  }
+
+  .hero-first {
+    margin: 6cqi 0 0 -0.03em;
+    font-size: 39cqi;
+  }
+
+  .hero-last {
+    position: relative;
+    z-index: 2;
+    margin-top: 44cqi;
+    color: var(--color-accent);
+    font-size: 24cqi;
+  }
+
+  /* Placed from the top, so only the top of the head overlaps the letters
+     and the first name stays readable. */
+  .hero-portrait {
+    position: absolute;
+    z-index: 1;
+    top: 47cqi;
+    left: 54%;
+    width: 66cqi;
+    translate: -50% 0;
+    mask-image: linear-gradient(#000 60%, transparent 92%);
+    pointer-events: none;
+  }
+
+  .hero-intro {
+    position: relative;
+    z-index: 2;
+    margin-top: 2rem;
+  }
+
+  @container panel (min-width: 40rem) {
+    .hero {
+      padding: 3cqi 4cqi 4cqi;
+    }
+
+    .hero-glow {
+      background: radial-gradient(
+        circle at 74% 38cqi,
+        rgb(from var(--color-glow) r g b / 42%),
+        rgb(from var(--color-glow-deep) r g b / 17%) 26cqi,
+        transparent 54cqi
+      );
+    }
+
+    .hero-first {
+      margin-top: 2.25cqi;
+      font-size: 39cqi;
+    }
+
+    .hero-last {
+      margin-top: 2.25cqi;
+      font-size: 17cqi;
+    }
+
+    .hero-portrait {
+      top: 30.75cqi;
+      right: -1cqi;
+      left: auto;
+      width: 50cqi;
+      translate: none;
+      mask-image: linear-gradient(#000 70%, transparent);
+    }
+
+    /* Fades the portrait into the panel wherever the hero ends. */
+    .hero::after {
+      position: absolute;
+      z-index: 1;
+      inset: auto 0 0;
+      height: 14cqi;
+      background: linear-gradient(transparent, var(--color-surface));
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-intro {
+      max-width: 47cqi;
+      margin-top: 2.25cqi;
+    }
+
+    .hero-bio {
+      max-width: min(46ch, 44cqi);
+    }
+  }
+
+  /* Hero entrance. It runs once. The hidden state exists only inside "from",
+     so everything stays visible if the animation never runs. */
+  .enter {
+    animation: fade 400ms var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .enter {
+      animation: rise 700ms var(--ease-out) both;
+      animation-delay: var(--delay, 0ms);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(4px);
+    }
+  }
+
+  /* Shared spacing for everything below the hero */
+  .section {
+    padding: 4rem 6cqi;
+  }
+
+  .section + .section,
+  .hero + .section {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section.case-part {
+    padding-block: 3rem;
+  }
+
+  .section-title,
+  .page-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .section-title {
+    font-size: clamp(3rem, 7cqi, 4.75rem);
+  }
+
+  .page-title {
+    font-size: clamp(3.75rem, 15cqi, 10rem);
+  }
+
+  .text-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 150ms ease;
+  }
+
+  @media (hover: hover) {
+    .text-link:hover {
+      text-decoration-color: var(--color-accent);
+    }
+  }
+
+  /* Project cards */
+  .project-card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: 2rem;
+    overflow: clip;
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    transition:
+      scale 250ms var(--ease-out),
+      border-color 250ms ease;
+  }
+
+  /* A faint glow that reaches full strength on hover or keyboard focus. */
+  .project-card::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(
+      circle at 100% 0,
+      rgb(from var(--color-glow) r g b / 24%),
+      transparent 62%
+    );
+    content: "";
+    opacity: 0.4;
+    transition: opacity 250ms ease;
+  }
+
+  .project-card:has(:focus-visible) {
+    border-color: var(--color-line);
+  }
+
+  .project-card:has(:focus-visible)::before {
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .project-card:hover {
+      border-color: var(--color-line);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+  }
+
+  /* Preview clip: fades in over the steps once it is really playing, so a
+     missing or slow file leaves the steps in place. */
+  .project-steps {
+    transition: opacity 250ms ease;
+  }
+
+  /* Narrow cards have no free space beside the text, so they skip the clip. */
+  .project-clip {
+    display: none;
+  }
+
+  @container panel (min-width: 40rem) {
+    .section {
+      padding: 5rem 4cqi;
+    }
+
+    .project-card {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 3rem;
+      padding: 2rem;
+    }
+
+    .project-clip {
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 auto;
+      display: block;
+      width: 50%;
+      height: 100%;
+      object-fit: cover;
+      mask-image: linear-gradient(to right, transparent, #000 30%);
+      opacity: 0;
+      transition: opacity 250ms ease;
+      pointer-events: none;
+    }
+
+    .project-card[data-playing="true"] .project-clip {
+      opacity: 1;
+    }
+
+    .project-card[data-playing="true"] .project-steps {
+      opacity: 0;
+    }
+  }
+
+  /* Pipeline: how a project works, step by step.
+     A filled dot works today. A hollow dot is planned. */
+  .pipeline-step {
+    position: relative;
+    padding: 0 0 1.125rem 1.75rem;
+  }
+
+  .pipeline-step:last-child {
+    padding-bottom: 0;
+  }
+
+  .pipeline-step::before {
+    position: absolute;
+    top: 0.375rem;
+    left: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    content: "";
+  }
+
+  .pipeline-step[data-built="true"]::before {
+    background: var(--color-accent);
+  }
+
+  .pipeline-step:not(:last-child)::after {
+    position: absolute;
+    top: 1.375rem;
+    bottom: -0.125rem;
+    left: 0.3125rem;
+    width: 2px;
+    background: var(--color-track);
+    content: "";
+  }
+
+  /* Mobile menu: a native popover, so Escape and tapping outside both close it. */
+  .menu {
+    inset: 5.5rem 0.5rem auto;
+    width: auto;
+    max-height: calc(100dvh - 6.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform-origin: top right;
+    opacity: 0;
+    transition:
+      opacity 150ms var(--ease-out),
+      scale 150ms var(--ease-out),
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+
+  .menu:popover-open {
+    opacity: 1;
+    transition-duration: 200ms;
+  }
+
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .menu {
+      scale: 0.96;
+    }
+
+    .menu:popover-open {
+      scale: 1;
+    }
+
+    @starting-style {
+      .menu:popover-open {
+        scale: 0.96;
+      }
+    }
+  }
+}
