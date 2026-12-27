@@ -21,3 +21,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+# Claude Code settings (kept out of the public repo)
+.claude/settings.json
