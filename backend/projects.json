@@ -1,0 +1,157 @@
+[
+  {
+    "slug": "taskflow",
+    "name": "TaskFlow",
+    "status": "Planned",
+    "statusNote": "The architecture and roadmap are written. The code is not built yet.",
+    "summary": "Shows developers and AI coding agents what depends on a piece of code before they change it.",
+    "roles": ["ai", "backend", "full-stack"],
+    "technologies": ["Go", "PostgreSQL", "Next.js", "TypeScript", "MCP"],
+    "repoUrl": "https://github.com/Andrez-Dev01/TaskFlow",
+    "clipUrl": "/clips/taskflow.mp4",
+    "pipeline": [
+      { "name": "Go repository", "detail": "A public repository, read at one exact commit.", "built": false },
+      { "name": "Indexing worker", "detail": "Finds files, symbols and the imports that connect them.", "built": false },
+      { "name": "Code map", "detail": "Stored in PostgreSQL, with the source location behind every link.", "built": false },
+      { "name": "Go API", "detail": "One set of rules for the website and for AI agents.", "built": false },
+      { "name": "Dashboard and MCP tools", "detail": "People explore the map in a browser. Agents query it through read-only tools.", "built": false }
+    ],
+    "problem": [
+      "AI tools help developers write code faster, but they still have to answer a hard question first: if I change this, what else breaks?",
+      "The answer is usually spread across files, old decisions and someone's memory. When a developer switches tools, that knowledge is lost again."
+    ],
+    "audience": "Developers who are new to a codebase, and small teams that use AI coding agents.",
+    "constraints": [
+      "It has to be useful without AI. A model can explain the evidence, but it cannot replace it.",
+      "Every result belongs to one commit, because an answer about old code can be wrong today.",
+      "The first version reads one public Go repository. Private code and more languages come later."
+    ],
+    "decisions": [
+      { "choice": "Separate verified links from suspected ones", "reason": "A parser can prove that one file imports another. It cannot prove what will happen at runtime, so the two are never shown as equal." },
+      { "choice": "One Go application plus an indexing worker", "reason": "Indexing is slow and needs retries, so it runs on its own. Splitting the rest into microservices would add work without helping users." },
+      { "choice": "Use PostgreSQL for the job queue too", "reason": "One database is easier to run and back up. A separate queue can wait until there is a measured need." }
+    ],
+    "testing": "Planned: index small sample repositories with known imports, then check that TaskFlow finds every link and invents none.",
+    "next": [
+      "Build the Go project, database and first tests",
+      "Index one public Go repository and list its files and symbols",
+      "Add read-only MCP tools for searching code and finding dependencies"
+    ]
+  },
+  {
+    "slug": "pyflow",
+    "name": "PyFlow",
+    "status": "Building",
+    "statusNote": "Reading and checking one sample dataset works today, with automated tests.",
+    "summary": "Turns messy CSV and JSON files into clean data, and explains why each bad record was rejected.",
+    "roles": ["backend", "fde"],
+    "technologies": ["Python", "pytest", "GitHub Actions"],
+    "repoUrl": "https://github.com/Andrez-Dev01/PyFlow",
+    "clipUrl": "/clips/pyflow.mp4",
+    "pipeline": [
+      { "name": "Read the file", "detail": "Loads CSV and JSON for the sample dataset.", "built": true },
+      { "name": "Check each record", "detail": "Finds missing required fields and values that should be whole numbers.", "built": true },
+      { "name": "Explain bad records", "detail": "Lists every rejected record with a reason, instead of stopping at the first.", "built": false },
+      { "name": "Clean good records", "detail": "Fixes formats and removes duplicates.", "built": false },
+      { "name": "Export the results", "detail": "Writes clean data and an error report as CSV files.", "built": false }
+    ],
+    "problem": [
+      "Weekly reports often arrive with missing values, duplicates and mixed formats. Fixing them by hand is slow, and nobody can see later what was changed.",
+      "PyFlow aims to make that cleanup repeatable and to give a clear reason for every rejected record."
+    ],
+    "audience": "People who prepare the same report every week. The first full example will be an inventory report made with synthetic data.",
+    "constraints": [
+      "It runs on your own computer, with no account or server.",
+      "The program uses only the Python standard library.",
+      "Columns are fixed in the code today, so other datasets are rejected until configurable rules are added."
+    ],
+    "decisions": [
+      { "choice": "Start with a familiar dataset", "reason": "The sample data is about Dragon Ball Z. When you already know the subject, wrong output is easy to spot." },
+      { "choice": "Export files for Power BI instead of connecting to it", "reason": "CSV files keep PyFlow local and useful to people who do not have Power BI." },
+      { "choice": "Add tests before more features", "reason": "Reading and validation are the base for everything else, so they need to stay correct as new datasets are added." }
+    ],
+    "testing": "pytest covers the CSV reader and the JSON handler. GitHub Actions runs the tests on every push and pull request.",
+    "next": [
+      "Support a second dataset through configurable rules",
+      "Report every bad record instead of stopping at the first",
+      "Add cleaning, CSV export and a command-line interface"
+    ]
+  },
+  {
+    "slug": "syslog",
+    "name": "SysLog",
+    "status": "Planned",
+    "statusNote": "The design is written. The C++ parser is the first milestone.",
+    "summary": "Finds repeated errors in system logs and links every conclusion back to the original lines.",
+    "roles": ["systems", "fde"],
+    "technologies": ["C++20", "CMake", "CTest"],
+    "repoUrl": "https://github.com/Andrez-Dev01/Syslog",
+    "clipUrl": "/clips/syslog.mp4",
+    "pipeline": [
+      { "name": "Log file", "detail": "One documented format, read from your own computer.", "built": false },
+      { "name": "C++ parser", "detail": "Turns lines into events and handles broken ones safely.", "built": false },
+      { "name": "Group errors", "detail": "Counts repeated messages and finds when they started.", "built": false },
+      { "name": "Report", "detail": "A summary or JSON, with links to the original lines.", "built": false }
+    ],
+    "problem": [
+      "When something breaks, the first useful error is often buried in thousands of log lines.",
+      "Large monitoring platforms solve this, but a small team or one person with a server may need something simpler."
+    ],
+    "audience": "Developers, IT technicians and people who run their own servers.",
+    "constraints": [
+      "Logs can contain passwords and customer details, so files stay on your computer by default.",
+      "Files can be larger than memory, so they have to be read as a stream.",
+      "Two events happening close together does not prove that one caused the other. Reports have to say so."
+    ],
+    "decisions": [
+      { "choice": "Build the parser in C++", "reason": "It gives direct control over memory and speed, which matter with large files." },
+      { "choice": "Make a command-line tool before a website", "reason": "The parser has to be correct first, and it should be useful without a server." },
+      { "choice": "Support one log format first", "reason": "One well-tested format is more useful than several that fail on unusual lines." }
+    ],
+    "testing": "Planned: tests for empty files, broken lines and unusual text, plus published benchmarks before any claim about speed.",
+    "next": [
+      "Set up CMake, the parser library and its tests",
+      "Parse one log format into structured events",
+      "Add filtering, counts and JSON output"
+    ]
+  },
+  {
+    "slug": "assembly-research-lab",
+    "name": "Assembly Research Lab",
+    "status": "Planned",
+    "statusNote": "The research plan is written. The first experiment is not built yet.",
+    "summary": "Compares the same algorithm in C++, Go, Python and x86 assembly to show what the processor really does.",
+    "roles": ["systems"],
+    "technologies": ["x86 assembly", "MASM", "C++", "Go", "Python"],
+    "repoUrl": "https://github.com/Andrez-Dev01/Assembly-Research-Lab",
+    "clipUrl": "/clips/assembly-research-lab.mp4",
+    "pipeline": [
+      { "name": "Choose an algorithm", "detail": "Linear search, binary search and bubble sort come first.", "built": false },
+      { "name": "Write it four ways", "detail": "C++, Go, Python and 32-bit x86 assembly.", "built": false },
+      { "name": "Check the results", "detail": "Every version has to pass the same test cases.", "built": false },
+      { "name": "Step through it", "detail": "Watch registers, flags and memory change with each instruction.", "built": false },
+      { "name": "Publish the findings", "detail": "Results include the machine, the compiler settings and the limits.", "built": false }
+    ],
+    "problem": [
+      "You can know what an algorithm should do without knowing how a processor runs it.",
+      "The research question is: how do the language, the compiler and the hardware change the way an algorithm runs?"
+    ],
+    "audience": "Students learning assembly, and developers who want to connect their code to what the machine does.",
+    "constraints": [
+      "The step-by-step viewer covers a small, documented set of instructions. It is not a full processor emulator.",
+      "A timing difference is not always caused by the language, so each result needs its full context.",
+      "It will not run code uploaded by visitors, because that needs its own security design."
+    ],
+    "decisions": [
+      { "choice": "Check correctness before measuring speed", "reason": "Comparing the speed of programs that give different answers means nothing." },
+      { "choice": "Use one experiment format for learning and research", "reason": "The lesson and the data then come from the same source and cannot disagree." },
+      { "choice": "Document 32-bit and 64-bit x86 separately", "reason": "My coursework uses 32-bit MASM. Treating the two as identical would lead to wrong conclusions." }
+    ],
+    "testing": "Planned: one set of test cases shared by all four versions, and tests for every instruction the viewer supports.",
+    "next": [
+      "Write the linear search experiment in all four languages",
+      "Build the instruction viewer for that experiment",
+      "Publish the first findings with enough detail to repeat them"
+    ]
+  }
+]
