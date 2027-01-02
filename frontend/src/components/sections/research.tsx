@@ -1,6 +1,6 @@
 import { ProjectCard } from "@/components/project-card";
 import { Section } from "@/components/section";
-import { researchToAdd } from "@/data/profile";
+import { otherResearch } from "@/data/profile";
 import { getProjects } from "@/lib/projects";
 
 export async function Research() {
@@ -16,14 +16,14 @@ export async function Research() {
         ))}
       </div>
       <ul className="mt-4 grid gap-4 @2xl/panel:grid-cols-2">
-        {researchToAdd.map(({ title, context }) => (
+        {otherResearch.map(({ title, summary, status }) => (
           <li
             key={title}
-            className="rounded-[20px] border border-dashed border-line p-6"
+            className="rounded-[20px] border border-border p-6"
           >
             <h3 className="text-2xl leading-tight font-bold">{title}</h3>
-            {context && <p className="mt-2 text-lg text-muted">{context}</p>}
-            <p className="mt-4">Placeholder: details to add</p>
+            <p className="mt-2 text-lg text-pretty text-muted">{summary}</p>
+            <p className="mt-4 font-semibold">{status}</p>
           </li>
         ))}
       </ul>

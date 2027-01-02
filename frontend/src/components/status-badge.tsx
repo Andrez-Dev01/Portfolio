@@ -1,10 +1,10 @@
 import type { Project } from "@/lib/projects";
 
-/** Solid for shipped work, outlined in the accent color while building, plain when planned. */
+/** Solid for shipped work, outlined in the accent color while building, plain before any part works. */
 const styles = {
   Shipped: "border-accent bg-accent text-bg",
   Building: "border-accent text-accent",
-  Planned: "border-line text-text",
+  "In progress": "border-line text-text",
 };
 
 export function StatusBadge({ status }: { status: Project["status"] }) {

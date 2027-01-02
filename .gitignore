@@ -28,3 +28,5 @@ Thumbs.db
 .claude/
 # Resume (contains a phone number)
 *[Rr]esume*.pdf
+# The copy the website serves. Andrez approved publishing it.
+!/frontend/public/resume.pdf

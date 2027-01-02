@@ -6,7 +6,7 @@ export function Experience() {
   return (
     <Section id="experience" title="Experience">
       <ul className="mt-10 space-y-12">
-        {experience.map(({ title, place, date, points, link, placeholder }) => (
+        {experience.map(({ title, place, date, points, link }) => (
           <li
             key={title}
             className="grid gap-x-8 gap-y-3 @2xl/panel:grid-cols-[13rem_minmax(0,1fr)]"
@@ -35,11 +35,6 @@ export function Experience() {
                   <span className="sr-only"> (opens in a new tab)</span>
                   <Icon name="external" className="size-4" />
                 </a>
-              )}
-              {placeholder && (
-                <p className="mt-4 inline-block rounded-control border border-dashed border-line px-3 py-1.5 text-sm">
-                  {placeholder}
-                </p>
               )}
             </div>
           </li>

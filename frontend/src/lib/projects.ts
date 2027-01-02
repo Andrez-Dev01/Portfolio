@@ -5,7 +5,7 @@ export type Project = {
   slug: string;
   kind: "project" | "research";
   name: string;
-  status: "Shipped" | "Building" | "Planned";
+  status: "Shipped" | "Building" | "In progress";
   statusNote: string;
   summary: string;
   roles: Role[];

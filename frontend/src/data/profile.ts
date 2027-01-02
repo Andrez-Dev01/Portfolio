@@ -17,28 +17,31 @@ export const experience = [
   {
     title: "Game QA Tester and AI Research Assistant",
     place: "Modesto Junior College",
-    date: "August to present",
+    date: "August 2026 to present",
     points: [
       "Test Pixel Code Quest, a Python-based game, and report bugs, gameplay problems and unclear instructions.",
       "Research AI, information systems and business automation, and test AI tools that could speed up projects.",
     ],
-    // TODO(andrez): add the start year
-    placeholder: "To add: start year",
   },
 ];
 
 /**
- * Research without a case study yet. Once the facts are known, move each one
- * to backend/projects.json with "kind": "research".
+ * Research without a case study yet. To give one its own page, move it to
+ * backend/projects.json with "kind": "research".
  */
-export const researchToAdd = [
-  // TODO(andrez): add the topic, your part, the findings and a link
+export const otherResearch = [
+  // Add the links here when they are ready.
   {
-    title: "AI research capstone",
-    context: "From my AI Research Assistant role at Modesto Junior College.",
+    title: "Can AI detect malware?",
+    summary:
+      "My capstone as an AI Research Assistant at Modesto Junior College. I tested whether AI can detect malware.",
+    status: "Links coming soon",
   },
-  // TODO(andrez): add the topic, the current state and a link
-  { title: "Honors research project", context: null },
+  {
+    title: "Honors research project",
+    summary: "A new personal project that I am planning now.",
+    status: "Not started yet",
+  },
 ];
 
 export const education = [
