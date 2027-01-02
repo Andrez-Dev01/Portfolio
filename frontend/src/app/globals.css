@@ -124,14 +124,13 @@
     }
   }
 
-  /* Hero. Sizes use cqi (1% of the panel's width), so the name and portrait
-     keep the same relationship at every screen size.
-     Layers: glow, first name, portrait, last name, then the introduction. */
+  /* Hero. Sizes use cqi (1% of the panel's width), so both lines of the name
+     fill the panel and end at the same edge at every screen size. */
   .hero {
     position: relative;
     isolation: isolate;
     overflow: clip;
-    padding: 6cqi 6cqi 9cqi;
+    padding: 6cqi 6cqi 12cqi;
   }
 
   .hero-glow {
@@ -139,9 +138,9 @@
     z-index: -1;
     inset: 0;
     background: radial-gradient(
-      circle at 62% 42cqi,
+      circle at 74% 38cqi,
       rgb(from var(--color-glow) r g b / 42%),
-      rgb(from var(--color-glow-deep) r g b / 18%) 34cqi,
+      rgb(from var(--color-glow-deep) r g b / 17%) 34cqi,
       transparent 68cqi
     );
   }
@@ -160,88 +159,50 @@
   }
 
   .hero-first {
-    margin: 6cqi 0 0 -0.03em;
-    font-size: 39cqi;
+    margin: 8cqi 0 0 -0.03em;
+    font-size: 38cqi;
   }
 
   .hero-last {
-    position: relative;
-    z-index: 2;
-    margin-top: 44cqi;
+    margin-top: 4cqi;
     color: var(--color-accent);
-    font-size: 24cqi;
-  }
-
-  /* Placed from the top, so only the top of the head overlaps the letters
-     and the first name stays readable. */
-  .hero-portrait {
-    position: absolute;
-    z-index: 1;
-    top: 47cqi;
-    left: 54%;
-    width: 66cqi;
-    translate: -50% 0;
-    mask-image: linear-gradient(#000 60%, transparent 92%);
-    pointer-events: none;
+    font-size: 24.2cqi;
   }
 
   .hero-intro {
-    position: relative;
-    z-index: 2;
-    margin-top: 2rem;
+    display: grid;
+    gap: 1rem 4cqi;
+    margin-top: 2.5rem;
+  }
+
+  .hero-actions {
+    margin-top: 0.5rem;
   }
 
   @container panel (min-width: 40rem) {
     .hero {
-      padding: 3cqi 4cqi 4cqi;
-    }
-
-    .hero-glow {
-      background: radial-gradient(
-        circle at 74% 38cqi,
-        rgb(from var(--color-glow) r g b / 42%),
-        rgb(from var(--color-glow-deep) r g b / 17%) 26cqi,
-        transparent 54cqi
-      );
+      padding: 3cqi 4cqi 5cqi;
     }
 
     .hero-first {
-      margin-top: 2.25cqi;
+      margin-top: 3cqi;
       font-size: 39cqi;
     }
 
     .hero-last {
-      margin-top: 2.25cqi;
-      font-size: 17cqi;
+      margin-top: 2.5cqi;
+      font-size: 24.9cqi;
     }
 
-    .hero-portrait {
-      top: 30.75cqi;
-      right: -1cqi;
-      left: auto;
-      width: 50cqi;
-      translate: none;
-      mask-image: linear-gradient(#000 70%, transparent);
-    }
-
-    /* Fades the portrait into the panel wherever the hero ends. */
-    .hero::after {
-      position: absolute;
-      z-index: 1;
-      inset: auto 0 0;
-      height: 14cqi;
-      background: linear-gradient(transparent, var(--color-surface));
-      content: "";
-      pointer-events: none;
-    }
-
+    /* The bio sits beside the headline and buttons. */
     .hero-intro {
-      max-width: 47cqi;
-      margin-top: 2.25cqi;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 3.5cqi;
     }
 
     .hero-bio {
-      max-width: min(46ch, 44cqi);
+      grid-row: span 2;
+      max-width: 50ch;
     }
   }
 
