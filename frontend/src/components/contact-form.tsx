@@ -40,8 +40,8 @@ export function ContactForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
-        // Long enough for a sleeping server to wake up.
-        signal: AbortSignal.timeout(60_000),
+        // A sleeping server on the free plan needs about a minute to wake up.
+        signal: AbortSignal.timeout(90_000),
       });
       if (response.ok) {
         setState({ step: "sent" });

@@ -28,8 +28,8 @@ export function ImpactDemo({ graph, firstImpact }: ImpactDemoProps) {
     requestRef.current?.abort();
     const request = new AbortController();
     requestRef.current = request;
-    // Long enough for a sleeping server to wake up.
-    const timer = setTimeout(() => request.abort(), 60_000);
+    // A sleeping server on the free plan needs about a minute to wake up.
+    const timer = setTimeout(() => request.abort(), 90_000);
     setLoadingFile(file);
     setFailedFile(null);
 
