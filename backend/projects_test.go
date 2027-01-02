@@ -30,6 +30,7 @@ func TestParseProjectsRejectsMistakes(t *testing.T) {
 		wantErr string
 	}{
 		{"empty name", func(p *Project) { p.Name = "" }, "name is empty"},
+		{"unknown kind", func(p *Project) { p.Kind = "hobby" }, `kind "hobby"`},
 		{"unknown status", func(p *Project) { p.Status = "Done" }, `status "Done"`},
 		{"unknown role", func(p *Project) { p.Roles = []string{"wizard"} }, `role "wizard"`},
 		{"no decisions", func(p *Project) { p.Decisions = nil }, "decisions has no entries"},

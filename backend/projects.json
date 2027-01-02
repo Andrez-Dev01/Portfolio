@@ -1,6 +1,7 @@
 [
   {
     "slug": "taskflow",
+    "kind": "project",
     "name": "TaskFlow",
     "status": "Planned",
     "statusNote": "The architecture and roadmap are written. The code is not built yet.",
@@ -40,6 +41,7 @@
   },
   {
     "slug": "pyflow",
+    "kind": "project",
     "name": "PyFlow",
     "status": "Building",
     "statusNote": "Reading and checking one sample dataset works today, with automated tests.",
@@ -79,6 +81,7 @@
   },
   {
     "slug": "syslog",
+    "kind": "project",
     "name": "SysLog",
     "status": "Planned",
     "statusNote": "The design is written. The C++ parser is the first milestone.",
@@ -117,6 +120,7 @@
   },
   {
     "slug": "assembly-research-lab",
+    "kind": "research",
     "name": "Assembly Research Lab",
     "status": "Planned",
     "statusNote": "The research plan is written. The first experiment is not built yet.",

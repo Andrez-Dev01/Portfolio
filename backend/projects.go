@@ -12,6 +12,7 @@ import (
 // frontend/src/lib/projects.ts must match it.
 type Project struct {
 	Slug         string   `json:"slug"`
+	Kind         string   `json:"kind"` // the home page section it belongs to
 	Name         string   `json:"name"`
 	Status       string   `json:"status"`
 	StatusNote   string   `json:"statusNote"` // what exists today, in one sentence
@@ -44,6 +45,7 @@ type Decision struct {
 }
 
 var (
+	validKinds    = []string{"project", "research"}
 	validStatuses = []string{"Shipped", "Building", "Planned"}
 	validRoles    = []string{"ai", "backend", "full-stack", "systems", "fde"}
 )
@@ -109,6 +111,9 @@ func (p Project) validate() error {
 		}
 	}
 
+	if !slices.Contains(validKinds, p.Kind) {
+		return fmt.Errorf("kind %q is not one of %v", p.Kind, validKinds)
+	}
 	if !slices.Contains(validStatuses, p.Status) {
 		return fmt.Errorf("status %q is not one of %v", p.Status, validStatuses)
 	}
