@@ -32,7 +32,7 @@ func main() {
 	// Each visitor can send 1 message an hour, and everyone together 30. The
 	// count is kept here, not in the page, so reloading does not reset it.
 	limiter := newRateLimiter(1, 30, time.Hour)
-	contact := handleContact(send, limiter, os.Getenv("TRUST_PROXY") == "true")
+	contact := handleContact(send, limiter, os.Getenv("CLIENT_IP_HEADER"))
 
 	server := &http.Server{
 		Addr:    ":" + port,

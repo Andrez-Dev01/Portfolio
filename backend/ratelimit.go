@@ -57,14 +57,13 @@ func (l *rateLimiter) release(visitor string) {
 }
 
 // clientIP finds the visitor's address. Behind a hosting proxy, every
-// connection comes from the proxy, which adds the real address to the end of
-// X-Forwarded-For. Without a proxy, a visitor could fake that header.
-// This expects exactly one proxy, so check how the host sets the header.
-func clientIP(r *http.Request, trustProxy bool) string {
-	if trustProxy {
-		forwarded := strings.Split(strings.Join(r.Header.Values("X-Forwarded-For"), ","), ",")
-		if last := strings.TrimSpace(forwarded[len(forwarded)-1]); last != "" {
-			return groupIPv6(last)
+// connection comes from the proxy, which puts the real address in a header.
+// An empty header name means there is no proxy. Then no header can be trusted,
+// because a visitor could write it.
+func clientIP(r *http.Request, header string) string {
+	if header != "" {
+		if ip := strings.TrimSpace(r.Header.Get(header)); ip != "" {
+			return groupIPv6(ip)
 		}
 	}
 	host, _, err := net.SplitHostPort(r.RemoteAddr)

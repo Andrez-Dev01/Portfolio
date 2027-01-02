@@ -63,7 +63,7 @@ func TestContact(t *testing.T) {
 				sent = true
 				return tt.sendErr
 			}
-			response := postContact(handleContact(send, newRateLimiter(5, 30, time.Hour), false), tt.body)
+			response := postContact(handleContact(send, newRateLimiter(5, 30, time.Hour), ""), tt.body)
 
 			if response.Code != tt.wantStatus {
 				t.Errorf("got status %d, want %d", response.Code, tt.wantStatus)
@@ -86,7 +86,7 @@ func TestContact(t *testing.T) {
 
 func TestContactRateLimit(t *testing.T) {
 	send := func(context.Context, ContactMessage) error { return nil }
-	handler := handleContact(send, newRateLimiter(1, 30, time.Hour), false)
+	handler := handleContact(send, newRateLimiter(1, 30, time.Hour), "")
 	body := `{"name":"Ana","email":"ana@example.com","message":"Hi"}`
 
 	if got := postContact(handler, body).Code; got != 200 {
@@ -100,7 +100,7 @@ func TestContactRateLimit(t *testing.T) {
 func TestContactFailedDeliveryDoesNotUseTheLimit(t *testing.T) {
 	sendErr := errors.New("down")
 	send := func(context.Context, ContactMessage) error { return sendErr }
-	handler := handleContact(send, newRateLimiter(1, 1, time.Hour), false)
+	handler := handleContact(send, newRateLimiter(1, 1, time.Hour), "")
 	body := `{"name":"Ana","email":"ana@example.com","message":"Hi"}`
 
 	if got := postContact(handler, body).Code; got != 502 {
@@ -121,7 +121,7 @@ func TestContactRejectsPlainText(t *testing.T) {
 		strings.NewReader(`{"name":"Ana","email":"ana@example.com","message":"Hi"}`))
 	request.Header.Set("Content-Type", "text/plain")
 	response := httptest.NewRecorder()
-	handleContact(send, newRateLimiter(5, 30, time.Hour), false)(response, request)
+	handleContact(send, newRateLimiter(5, 30, time.Hour), "")(response, request)
 	if response.Code != 415 {
 		t.Errorf("got status %d, want 415", response.Code)
 	}
@@ -172,13 +172,12 @@ func TestRateLimiter(t *testing.T) {
 func TestClientIP(t *testing.T) {
 	request := httptest.NewRequest("POST", "/", nil)
 	request.RemoteAddr = "10.0.0.1:5000"
-	request.Header.Set("X-Forwarded-For", "1.1.1.1, 2.2.2.2")
+	request.Header.Set("CF-Connecting-IP", "2.2.2.2")
 
-	if got := clientIP(request, false); got != "10.0.0.1" {
+	if got := clientIP(request, ""); got != "10.0.0.1" {
 		t.Errorf("without a proxy: got %s", got)
 	}
-	// The visitor can write the first address, but the proxy adds the last.
-	if got := clientIP(request, true); got != "2.2.2.2" {
+	if got := clientIP(request, "CF-Connecting-IP"); got != "2.2.2.2" {
 		t.Errorf("behind a proxy: got %s", got)
 	}
 }

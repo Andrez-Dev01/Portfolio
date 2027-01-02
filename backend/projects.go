@@ -46,7 +46,7 @@ type Decision struct {
 
 var (
 	validKinds    = []string{"project", "research"}
-	validStatuses = []string{"Shipped", "Building", "Planned"}
+	validStatuses = []string{"Shipped", "Building", "In progress"}
 	validRoles    = []string{"ai", "backend", "full-stack", "systems", "fde"}
 )
 
@@ -123,10 +123,10 @@ func (p Project) validate() error {
 		}
 	}
 
-	// Keep the label honest: planned work has no working stages.
+	// Keep the labels honest: once a stage works, the status is Building.
 	for _, step := range p.Pipeline {
-		if p.Status == "Planned" && step.Built {
-			return fmt.Errorf("status is Planned but step %q is marked built", step.Name)
+		if p.Status == "In progress" && step.Built {
+			return fmt.Errorf("status is In progress but step %q is marked built", step.Name)
 		}
 	}
 	return nil

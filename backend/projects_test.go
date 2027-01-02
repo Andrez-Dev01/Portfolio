@@ -34,7 +34,7 @@ func TestParseProjectsRejectsMistakes(t *testing.T) {
 		{"unknown status", func(p *Project) { p.Status = "Done" }, `status "Done"`},
 		{"unknown role", func(p *Project) { p.Roles = []string{"wizard"} }, `role "wizard"`},
 		{"no decisions", func(p *Project) { p.Decisions = nil }, "decisions has no entries"},
-		{"planned but built", func(p *Project) { p.Pipeline[0].Built = true }, "marked built"},
+		{"in progress but built", func(p *Project) { p.Pipeline[0].Built = true }, "marked built"},
 		{"same slug twice", func(p *Project) { p.Slug = "pyflow" }, "used twice"},
 	}
 
@@ -44,7 +44,7 @@ func TestParseProjectsRejectsMistakes(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			tt.change(&projects[0]) // TaskFlow, which is Planned
+			tt.change(&projects[0]) // TaskFlow, which is In progress
 			data, err := json.Marshal(projects)
 			if err != nil {
 				t.Fatal(err)

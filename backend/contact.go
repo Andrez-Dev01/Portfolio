@@ -73,7 +73,7 @@ func hasDottedDomain(email string) bool {
 // sendFunc delivers a message. Tests pass a fake one, so they never send email.
 type sendFunc func(ctx context.Context, message ContactMessage) error
 
-func handleContact(send sendFunc, limiter *rateLimiter, trustProxy bool) http.HandlerFunc {
+func handleContact(send sendFunc, limiter *rateLimiter, ipHeader string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		// Browsers ask permission before another site can send JSON, but not
 		// before plain text. Accepting only JSON makes allowOrigins count.
@@ -110,7 +110,7 @@ func handleContact(send sendFunc, limiter *rateLimiter, trustProxy bool) http.Ha
 			return
 		}
 
-		visitor := clientIP(r, trustProxy)
+		visitor := clientIP(r, ipHeader)
 		if !limiter.allow(visitor) {
 			writeError(w, http.StatusTooManyRequests, "The message limit was reached. Try again in an hour.")
 			return
