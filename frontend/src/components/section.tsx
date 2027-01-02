@@ -13,7 +13,7 @@ export function Section({ id, title, className = "", children }: SectionProps) {
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`section ${className}`}
+      className={`section reveals ${className}`}
     >
       <h2 id={`${id}-title`} className="section-title">
         {title}

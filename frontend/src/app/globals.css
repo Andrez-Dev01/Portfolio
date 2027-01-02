@@ -413,6 +413,29 @@
     }
   }
 
+  /* Scroll-linked motion. view() ties an animation to an element's place on the
+     screen, so scrolling drives it and nothing moves by itself. Browsers
+     without view() skip this block and show everything sharp and still. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* Project cards sharpen one by one, so skip the list around them. */
+      .reveals > :not(:has(.project-card)),
+      .reveals .project-card {
+        animation: sharpen linear both;
+        animation-timeline: view();
+        animation-range: entry 0px entry 160px;
+      }
+    }
+  }
+
+  @keyframes sharpen {
+    from {
+      opacity: 0.3;
+      transform: translateY(16px);
+      filter: blur(4px);
+    }
+  }
+
   /* Project cards */
   .project-card {
     position: relative;
