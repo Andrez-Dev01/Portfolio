@@ -7,11 +7,13 @@ import { Icon } from "@/components/icon";
 import { sections } from "@/data/site";
 
 type SectionNavProps = {
+  /** Case studies that belong to Research instead of Projects. */
+  researchSlugs: string[];
   /** Runs after a link is chosen. The mobile menu uses it to close itself. */
   onNavigate?: () => void;
 };
 
-export function SectionNav({ onNavigate }: SectionNavProps) {
+export function SectionNav({ researchSlugs, onNavigate }: SectionNavProps) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [activeId, setActiveId] = useState(sections[0].id);
@@ -39,8 +41,12 @@ export function SectionNav({ onNavigate }: SectionNavProps) {
     return () => observer.disconnect();
   }, [isHome]);
 
-  // Project pages belong to the Projects section. Other pages match nothing.
-  const pageId = pathname.startsWith("/work/") ? "projects" : null;
+  // A case study highlights its own section. Other pages match nothing.
+  let pageId = null;
+  if (pathname.startsWith("/work/")) {
+    const slug = pathname.slice("/work/".length);
+    pageId = researchSlugs.includes(slug) ? "research" : "projects";
+  }
   const currentId = isHome ? activeId : pageId;
 
   return (

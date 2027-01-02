@@ -6,8 +6,10 @@ import { Identity } from "@/components/identity";
 import { SectionNav } from "@/components/section-nav";
 import { SocialLinks } from "@/components/social-links";
 
+type Props = { researchSlugs: string[] };
+
 /** Top bar and menu for screens too narrow for the sidebar. */
-export function MobileBar() {
+export function MobileBar({ researchSlugs }: Props) {
   const menuRef = useRef<HTMLDivElement>(null);
 
   return (
@@ -27,7 +29,10 @@ export function MobileBar() {
         popover="auto"
         className="menu rounded-panel border border-border bg-surface p-4 text-text shadow-2xl shadow-black/60 lg:hidden"
       >
-        <SectionNav onNavigate={() => menuRef.current?.hidePopover()} />
+        <SectionNav
+          researchSlugs={researchSlugs}
+          onNavigate={() => menuRef.current?.hidePopover()}
+        />
         <div className="mt-3 border-t border-border pt-3">
           <SocialLinks />
         </div>

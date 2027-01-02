@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import { MobileBar } from "@/components/mobile-bar";
 import { Sidebar } from "@/components/sidebar";
+import { getProjects } from "@/lib/projects";
 import "./globals.css";
 
 const sofia = Sofia_Sans({
@@ -31,6 +32,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       ? (await import("agentation")).Agentation
       : null;
 
+  const researchSlugs = (await getProjects())
+    .filter(({ kind }) => kind === "research")
+    .map(({ slug }) => slug);
+
   return (
     <html
       lang="en"
@@ -44,8 +49,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <div className="mx-auto grid max-w-[96rem] gap-2 p-2 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-4 lg:p-4">
-          <Sidebar />
-          <MobileBar />
+          <Sidebar researchSlugs={researchSlugs} />
+          <MobileBar researchSlugs={researchSlugs} />
           <main
             id="content"
             tabIndex={-1}

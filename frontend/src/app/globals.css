@@ -11,6 +11,7 @@
   --color-accent: #3ddc97;
   --color-accent-hover: #74ebb7;
   --color-line: #77756a; /* outlines that must stand out, such as buttons */
+  --color-danger: #ff9d8a; /* error messages only */
   --color-track: #4d4c44;
   --color-glow: #a79c80;
   --color-glow-deep: #5d5a45;
@@ -118,7 +119,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .button:active {
+    .button:not([aria-disabled="true"]):active {
       scale: 0.96;
     }
   }
@@ -322,6 +323,96 @@
     }
   }
 
+  /* Form inputs. 1.0625rem also stops iPhones from zooming in on focus. */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+    font-size: 1.0625rem;
+    transition: border-color 150ms ease;
+  }
+
+  @media (hover: hover) {
+    .field:hover {
+      border-color: var(--color-muted);
+    }
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  textarea.field {
+    resize: vertical;
+  }
+
+  /* TaskFlow demo graph. Solid means verified and dashed means suspected, so
+     the difference never depends on color alone. */
+  .impact-line {
+    fill: none;
+    stroke: var(--color-track);
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+    transition: stroke 200ms ease;
+  }
+
+  .impact-line[data-certainty="suspected"] {
+    stroke-dasharray: 6 5;
+  }
+
+  .impact-line[data-active="true"] {
+    stroke: var(--color-accent);
+  }
+
+  .impact-line[data-active="true"][data-certainty="suspected"] {
+    stroke: var(--color-text);
+  }
+
+  .impact-file {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-muted);
+    font-weight: 600;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .impact-file[data-certainty] {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  .impact-file[data-certainty="suspected"] {
+    border-color: var(--color-text);
+    border-style: dashed;
+  }
+
+  .impact-file[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  @media (hover: hover) {
+    .impact-file:not([aria-pressed="true"]):hover {
+      background: var(--color-raised);
+      color: var(--color-text);
+    }
+  }
+
   /* Project cards */
   .project-card {
     position: relative;
@@ -465,6 +556,15 @@
       scale 150ms var(--ease-out),
       display 150ms allow-discrete,
       overlay 150ms allow-discrete;
+  }
+
+  /* Older phones without popovers hide the menu and its button. The page still
+     scrolls through every section. */
+  @supports not selector(:popover-open) {
+    .menu,
+    [popovertarget] {
+      display: none;
+    }
   }
 
   .menu:popover-open {

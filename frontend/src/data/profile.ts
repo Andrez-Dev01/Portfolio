@@ -1,4 +1,4 @@
-/** Facts about Andrez for the Experience, About and Skills sections. */
+/** Facts about Andrez for the Research, Experience, About and Skills sections. */
 
 export const experience = [
   {
@@ -9,8 +9,10 @@ export const experience = [
       "Built and delivered a water quality awareness app before the deadline.",
       "Worked with a team to design, test and deploy it.",
     ],
-    // TODO(andrez): add the app link, a screenshot, team size and your part
-    placeholder: "To add: app link, screenshot and my part in the team",
+    link: {
+      label: "Read my LinkedIn post about it",
+      href: "https://www.linkedin.com/posts/andrez-de-la-torre-24146633b_techtrends-computerscience-hackathon-activity-7457108835913310208-mHO9",
+    },
   },
   {
     title: "Game QA Tester and AI Research Assistant",
@@ -23,6 +25,20 @@ export const experience = [
     // TODO(andrez): add the start year
     placeholder: "To add: start year",
   },
+];
+
+/**
+ * Research without a case study yet. Once the facts are known, move each one
+ * to backend/projects.json with "kind": "research".
+ */
+export const researchToAdd = [
+  // TODO(andrez): add the topic, your part, the findings and a link
+  {
+    title: "AI research capstone",
+    context: "From my AI Research Assistant role at Modesto Junior College.",
+  },
+  // TODO(andrez): add the topic, the current state and a link
+  { title: "Honors research project", context: null },
 ];
 
 export const education = [

@@ -1,6 +1,9 @@
+import { loadFromApi } from "@/lib/api";
+
 /** Matches the Project struct in backend/projects.go. */
 export type Project = {
   slug: string;
+  kind: "project" | "research";
   name: string;
   status: "Shipped" | "Building" | "Planned";
   statusNote: string;
@@ -32,24 +35,8 @@ export const roleLabels = {
 
 export type Role = keyof typeof roleLabels;
 
-const apiUrl = process.env.API_URL ?? "http://localhost:8080";
-
 /**
  * Loads every project from the Go API. This runs while the site is being built,
  * so visitors get finished pages and never wait for the API.
  */
-export async function getProjects(): Promise<Project[]> {
-  let response: Response;
-  try {
-    response = await fetch(`${apiUrl}/api/projects`);
-  } catch (cause) {
-    throw new Error(
-      `Could not reach the Go API at ${apiUrl}. Start it with "go run ." in backend/.`,
-      { cause },
-    );
-  }
-  if (!response.ok) {
-    throw new Error(`The Go API returned status ${response.status}.`);
-  }
-  return response.json();
-}
+export const getProjects = () => loadFromApi<Project[]>("/api/projects");

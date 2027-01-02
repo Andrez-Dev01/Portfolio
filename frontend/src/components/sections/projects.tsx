@@ -4,7 +4,9 @@ import { Section } from "@/components/section";
 import { getProjects } from "@/lib/projects";
 
 export async function Projects() {
-  const projects = await getProjects();
+  const projects = (await getProjects()).filter(
+    ({ kind }) => kind === "project",
+  );
 
   return (
     <Section id="projects" title="Projects">

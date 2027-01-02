@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Icon } from "@/components/icon";
 import { Pipeline, pipelineTitle } from "@/components/pipeline";
 import { ProjectLinks } from "@/components/project-links";
+import { TaskFlowDemo } from "@/components/sections/taskflow-demo";
 import { StatusBadge } from "@/components/status-badge";
 import { getProjects } from "@/lib/projects";
 
@@ -35,15 +36,19 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   if (index === -1) notFound();
 
   const project = projects[index];
+  const isResearch = project.kind === "research";
   // After the last project, continue with the first.
   const nextProject = projects[(index + 1) % projects.length];
 
   return (
     <article>
       <header className="section">
-        <Link href="/#projects" className="text-link">
+        <Link
+          href={isResearch ? "/#research" : "/#projects"}
+          className="text-link"
+        >
           <Icon name="back" className="size-4.5" />
-          All projects
+          {isResearch ? "All research" : "All projects"}
         </Link>
         <h1 className="page-title mt-8">{project.name}</h1>
         <p className="mt-6 max-w-[40ch] text-2xl leading-snug font-semibold text-pretty">
@@ -74,6 +79,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           <strong>Who it is for:</strong> {project.audience}
         </p>
       </Part>
+
+      {project.slug === "taskflow" && <TaskFlowDemo />}
 
       <Part title={pipelineTitle(project.pipeline)}>
         <Pipeline steps={project.pipeline} detailed />
